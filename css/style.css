@@ -1,5 +1,5 @@
 /* Reset */
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -9,21 +9,10 @@ body {
     font-family: Arial, sans-serif;
 }
 
-
-
-.profile-pic{
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 4px solid #fff;
-    margin-bottom: 15px;
-}
-/* Navbar*/
-
+/* Navbar */
 nav {
     background-color: #088178;
     padding: 10px 20px;
-
 }
 
 .nav-container {
@@ -57,111 +46,175 @@ nav {
     color: black;
 }
 
-@media (max-width: 768px) {
-    .nav-links {
-    display: none;
-    flex-direction: column;
+/* Off-screen menu */
+.off-screen-menu.active {
+    right: 0;
+}
+.off-screen-menu {
+    background-color: rgb(34, 37, 49);
+    height: 100vh;
     width: 100%;
-    background: #088178;
-    text-align: center;
-    }
-
-    .nav-links.active {
+    max-width: 450px;
+    position: fixed;
+    top: 0;
+    right: -450px;
     display: flex;
-    }
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 3rem;
+    transition: .3s ease;
+    z-index: 100;
+}
 
-    .nav-links li {
-    margin: 15px 0;
-    }
+.off-screen-menu li {
+    list-style: none;
+}
+
+.off-screen-menu li a {
+    color: #fdc938;
+    text-decoration: none;
+}
+
+/* Hamburger */
+.ham-menu {
+    height: 50px;
+    width: 50px;
+    margin-left: auto;
+    position: relative;
+    display: none;
+    cursor: pointer;
+    z-index: 200;
+}
+
+.ham-menu i {
+    font-size: 28px;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.3s ease;
+}
+
+/* Hide the X by default */
+.ham-menu .close-icon {
+    display: none;
+}
+
+/* When active, swap icons */
+.ham-menu.active .open-icon {
+    display: none;
+}
+.ham-menu.active .close-icon {
+    display: block;
 }
 
 
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .ham-menu {
+        display: block !important;
+    }
+}
 
 /* Sections */
-.section{
+.section {
     padding: 50px 0;
     height: 100vh;
 }
-.section h2{
+
+.section h2 {
     text-align: center;
     margin-bottom: 20px;
 }
+
 /* Project Grid */
-.projects-grid{
+.projects-grid {
     display: grid;
-    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
 }
-.card{
+
+.card {
     background: #fff;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2 ease;
+    transition: transform 0.2s ease;
 }
-.card:hover{
+
+.card:hover {
     transform: scale(1.05);
-} 
+}
+
 /* Footer */
-footer{
+footer {
     background: #333;
     color: #fff;
     text-align: center;
     padding: 15px 0; 
 }
-/* About section */
-#about{
-    background: #e6f0ff;
+
+/* About */
+#about {
+    background: black;
     padding: 60px 20px;
 }
-#about .container{
+#about .container {
     max-width: 1000px;
     margin: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 30px;
-    flex-wrap: wrap; /* responsive */
+    flex-wrap: wrap;
 }
-#about img{
+#about img {
     width: 180px;
     height: 180px;
     border-radius: 50%;
     object-fit: cover;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-#about p{
+#about p {
     font-size: 1.1rem;
-    color: #444;
+    color: #fff;
     line-height: 1.7;
     text-align: center;
 }
-/* Contact Section */
-#contact{
+#about h2 {
+    color: #fff;
+}
+
+/* Contact */
+#contact {
     background: #222;
     color: #115097;
 }
-#contact .container{
+#contact .container {
     text-align: center;
+    background-color: black;
+    height: 65vh;
 }
-#contact h2{
+#contact h2 {
     margin-bottom: 20px;
     font-size: 2rem;
-    color: #f0f4;
+    color: red;
 }
-#contact p{
+#contact p {
     font-size: 1.1rem;
     margin: 10px 0;
 }
-#contact a{
+#contact a {
     color: aqua;
     text-decoration: none;
 }
-#contact a:hover{
+#contact a:hover {
     text-decoration: underline;
 }
-
-
-
-
-
